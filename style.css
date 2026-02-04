@@ -1,0 +1,19 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0; background-color: #fff9f0; color:#333; }
+header { background-color:#ff0000; color:white; padding:10px; text-align:center; }
+.logo img { width:300px; display:block; margin:0 auto; }
+nav button { padding:12px 25px; margin:5px; background-color:#008000; color:white; border:none; cursor:pointer; font-size:18px; }
+nav button:hover { background-color:#006400; }
+.contato p { margin:2px; }
+section { padding:20px; }
+.btn { padding:10px 20px; margin-top:10px; background-color:#008000; color:white; border:none; cursor:pointer; font-size:16px; }
+
+.sabores-container { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+.sabor-box { border:1px solid #ccc; padding:10px; width:180px; border-radius:5px; text-align:center; background-color:#fff; cursor:pointer; transition: all 0.2s ease; }
+.sabor-box strong { display:block; font-size:16px; margin-bottom:5px; }
+.sabor-box.selected { border:2px solid #008000; color:#008000; }
+
+table { width:100%; border-collapse: collapse; margin-top:20px; }
+table th, table td { border:1px solid #ccc; padding:8px; text-align:center; }
+table th { background-color:#008000; color:white; }
+
+.pizza-prepronta { border:1px dashed #008000; padding:8px; margin-bottom:10px; background-color:#f0fff0; border-radius:5px; }

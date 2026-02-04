@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzaria Giovanella</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo_pizzaiola.png" alt="Logo Pizzaria Giovanella">
+    </div>
+    <nav>
+        <button onclick="mostrarSecao('home')">Home</button>
+        <button onclick="mostrarSecao('sabores')">Sabores</button>
+        <button onclick="mostrarSecao('pedido')">Pedido</button>
+    </nav>
+    <div class="contato">
+        <p>📞 (41) 99999-9999 | ✉ contato@giovanella.com</p>
+        <p>📍 Rua das Pizzas, 123 - Curitiba, PR</p>
+    </div>
+</header>
+
+<main>
+    <!-- HOME -->
+    <section id="home">
+        <h1>Bem-vindo à Pizzaria Giovanella!</h1>
+        <p>A Pizzaria Giovanella traz o melhor da tradição italiana combinada com sabores brasileiros.  
+        Pizzas artesanais feitas com ingredientes frescos e muito amor. Experimente nossas combinações clássicas e especiais, doces ou salgadas, e descubra seu novo sabor favorito!</p>
+    </section>
+
+    <!-- SABORES -->
+    <section id="sabores" style="display:none">
+        <h2>🍕 Nossos Sabores</h2>
+
+        <!-- Sabores Salgados -->
+        <h3>Salgados</h3>
+        <div class="sabores-container">
+            <div class="sabor-box"><strong>Calabresa</strong><p>Calabresa fatiada, cebola e muçarela</p></div>
+            <div class="sabor-box"><strong>Muçarela</strong><p>Muçarela derretida e molho de tomate</p></div>
+            <div class="sabor-box"><strong>Portuguesa</strong><p>Presunto, ovo, cebola, azeitona e muçarela</p></div>
+            <div class="sabor-box"><strong>Frango com Catupiry</strong><p>Frango desfiado e catupiry cremoso</p></div>
+            <div class="sabor-box"><strong>Marguerita</strong><p>Muçarela, tomate e manjericão</p></div>
+            <div class="sabor-box"><strong>Quatro Queijos</strong><p>Muçarela, parmesão, provolone e gorgonzola</p></div>
+            <div class="sabor-box"><strong>Pepperoni</strong><p>Salame picante e muçarela</p></div>
+            <div class="sabor-box"><strong>Atum</strong><p>Atum, cebola e, às vezes, queijo</p></div>
+            <div class="sabor-box"><strong>Coração de Galinha</strong><p>Muito comum no sul do Brasil</p></div>
+            <div class="sabor-box"><strong>Carne Seca</strong><p>Opção popular brasileira</p></div>
+            <div class="sabor-box"><strong>Nordestina</strong><p>Carne seca, mandioquinha ou molho especial</p></div>
+            <div class="sabor-box"><strong>4 Stagioni</strong><p>Dividida em quatro sabores (alcachofra, presunto, cogumelos, azeitonas)</p></div>
+            <div class="sabor-box"><strong>Napolitana</strong><p>Molho, alho, orégano e azeite</p></div>
+            <div class="sabor-box"><strong>Palmito</strong><p>Queijo e palmito picado</p></div>
+        </div>
+
+        <!-- Sabores Doces -->
+        <h3>Doces</h3>
+        <div class="sabores-container">
+            <div class="sabor-box"><strong>Romeu e Julieta</strong><p>Goiabada com muçarela</p></div>
+            <div class="sabor-box"><strong>Chocolate</strong><p>Chocolate ao leite derretido</p></div>
+            <div class="sabor-box"><strong>Chocolate com Morango</strong><p>Chocolate ao leite e morangos frescos</p></div>
+            <div class="sabor-box"><strong>Chocolate com Banana</strong><p>Chocolate ao leite e banana fatiada</p></div>
+            <div class="sabor-box"><strong>Doce de Leite com Coco</strong><p>Doce de leite cremoso com coco ralado</p></div>
+        </div>
+
+        <!-- Tabela de tamanhos -->
+        <h3>Tamanhos e Quantidade Máxima de Sabores</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tamanho</th>
+                    <th>Serve até</th>
+                    <th>Máximo de sabores</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Pequena</td><td>1-2 pessoas</td><td>2</td></tr>
+                <tr><td>Média</td><td>2-3 pessoas</td><td>3</td></tr>
+                <tr><td>Grande</td><td>3-4 pessoas</td><td>4</td></tr>
+                <tr><td>Extra Grande</td><td>4-5 pessoas</td><td>5</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- PEDIDO -->
+    <section id="pedido" style="display:none">
+        <!-- Etapa 1: quantidade de pizzas -->
+        <div id="etapa1">
+            <h3>Quantas pizzas você deseja?</h3>
+            <input type="number" id="quantidadePizzas" min="1" max="10" value="1">
+            <br>
+            <button class="btn" onclick="proximaEtapa(1)">Próximo</button>
+        </div>
+
+        <!-- Etapa 2: selecionar tamanho -->
+        <div id="etapa2" style="display:none"></div>
+
+        <!-- Etapa 3: selecionar sabores -->
+        <div id="etapa3" style="display:none"></div>
+
+        <!-- Etapa 4: endereço -->
+        <div id="etapa4" style="display:none">
+            <h3>Endereço para entrega</h3>
+            <input type="text" id="rua" placeholder="Rua">
+            <input type="text" id="numero" placeholder="Número">
+            <input type="text" id="bairro" placeholder="Bairro">
+            <input type="text" id="complemento" placeholder="Complemento">
+            <br>
+            <button class="btn" onclick="voltarEtapa(4)">Voltar</button>
+            <button class="btn" onclick="proximaEtapa(4)">Próximo</button>
+        </div>
+
+        <!-- Etapa 5: forma de pagamento -->
+        <div id="etapa5" style="display:none">
+            <h3>Forma de pagamento</h3>
+            <select id="pagamento">
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão">Cartão (enviamos a maquininha)</option>
+                <option value="Pix">Pix</option>
+            </select>
+            <br>
+            <button class="btn" onclick="voltarEtapa(5)">Voltar</button>
+            <button class="btn" onclick="proximaEtapa(5)">Próximo</button>
+        </div>
+
+        <!-- Etapa 6: revisão -->
+        <div id="etapa6" style="display:none">
+            <h3>Revisão do pedido</h3>
+            <div id="resumoPedido"></div>
+            <button class="btn" onclick="voltarEtapa(6)">Voltar</button>
+            <button class="btn" onclick="finalizarPedido()">Finalizar Pedido</button>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
